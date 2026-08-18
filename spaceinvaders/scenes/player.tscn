@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bp1skomlxchrh"]
 
 [ext_resource type="Texture2D" uid="uid://dt0af4o7yh41a" path="res://Assets/Player/Player.png" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://b6bnbxe17ypa" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://b6bnbxe17ypa" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dl6ycf1kwt2nb" path="res://scripts/shooting.gd" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
-size = Vector2(50, 18)
+size = Vector2(12, 5)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
 animations = [{
@@ -18,19 +19,27 @@ animations = [{
 }]
 
 [node name="PLAYER" type="CharacterBody2D" unique_id=435263551]
-collision_mask = 2
+collision_mask = 6
 script = ExtResource("1_g2els")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1661671687]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=63630833]
-position = Vector2(0, 6)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_vlew8")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=56640996]
-scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_vlew8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1019465586]
-position = Vector2(0, 6)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="gun" type="Marker2D" parent="." unique_id=1736188136]
+position = Vector2(0, -4)
+gizmo_extents = 2.0
+script = ExtResource("3_qhqgy")
+
+[node name="laser_cooldown" type="Timer" parent="gun" unique_id=139242360]
+wait_time = 0.25
+one_shot = true

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dihqbpasyo5dp"]
+
+[ext_resource type="Script" uid="uid://bvhflauwn2ejr" path="res://scripts/invader_spawner.gd" id="1_pi4nt"]
+
+[node name="invader_spawner" type="Node2D" unique_id=279435115]
+script = ExtResource("1_pi4nt")
+
+[node name="movement_timer" type="Timer" parent="." unique_id=380964267]
+wait_time = 0.8
+autostart = true

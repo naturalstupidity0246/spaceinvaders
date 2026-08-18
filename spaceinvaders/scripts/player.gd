@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 10000.0
+const SPEED = 4000.0
 
 
 func _physics_process(delta: float) -> void:

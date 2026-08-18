@@ -99,21 +99,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2" unique_id=1600869932]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 8
 
 [node name="TITLE" type="Label" parent="MarginContainer2/VBoxContainer" unique_id=78526100]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 1, 0, 1)
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 16
 text = "SPACE 
 INVADERS"
 horizontal_alignment = 1
@@ -123,32 +123,32 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 
 [node name="Vbox" type="VBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer" unique_id=1907840999]
 layout_mode = 2
-theme_override_constants/separation = 32
+theme_override_constants/separation = 8
 
 [node name="invaderContainers" type="VBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox" unique_id=99204445]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 4
 
 [node name="invaderContainer_3" type="HBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers" unique_id=1346066985]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="sprite" type="TextureRect" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers/invaderContainer_3" unique_id=328170821]
-custom_minimum_size = Vector2(32, 0)
+custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 texture = ExtResource("1_he1sj")
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers/invaderContainer_3" unique_id=716819592]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 4
 text = "= 10 POINTS"
 
 [node name="invaderContainer_2" type="HBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers" unique_id=2009938707]
@@ -156,14 +156,14 @@ modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="sprite" type="TextureRect" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers/invaderContainer_2" unique_id=2104277049]
-custom_minimum_size = Vector2(32, 0)
+custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 texture = ExtResource("2_r2jwc")
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers/invaderContainer_2" unique_id=1710051538]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 4
 text = "= 20 POINTS"
 
 [node name="invaderContainer_1" type="HBoxContainer" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers" unique_id=1047223712]
@@ -171,19 +171,19 @@ modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 
 [node name="sprite" type="TextureRect" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers/invaderContainer_1" unique_id=1982429029]
-custom_minimum_size = Vector2(32, 0)
+custom_minimum_size = Vector2(8, 0)
 layout_mode = 2
 texture = ExtResource("3_hm208")
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox/invaderContainers/invaderContainer_1" unique_id=70401354]
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 4
 text = "= 40 POINTS"
 
 [node name="START" type="Button" parent="MarginContainer2/VBoxContainer/MarginContainer/Vbox" unique_id=1675692643]
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 10
 text = "START"
 
 [node name="invadersReveal" type="AnimationPlayer" parent="." unique_id=1679869994]

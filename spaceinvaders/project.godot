@@ -18,11 +18,12 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneManager="*uid://j20v4cg7v8m1"
+SignalBus="*uid://25001y1rtn70"
 
 [display]
 
-window/size/viewport_width=664
-window/size/viewport_height=498
+window/size/viewport_width=166
+window/size/viewport_height=124
 window/size/window_width_override=1200
 window/size/window_height_override=900
 window/stretch/mode="canvas_items"
@@ -60,7 +61,8 @@ ui_right={
 [layer_names]
 
 2d_physics/layer_1="player"
-2d_physics/layer_2="environment"
+2d_physics/layer_2="invaders"
+2d_physics/layer_3="walls"
 
 [physics]
 

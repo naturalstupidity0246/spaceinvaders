@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bx1xoxil56vr0"]
+
+[ext_resource type="Script" uid="uid://bje8n36f8kofs" path="res://scripts/laser.gd" id="1_lb7oc"]
+[ext_resource type="Texture2D" uid="uid://bggjitmo1byod" path="res://Assets/Weapons/Laser.png" id="2_hr3al"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bekt7"]
+size = Vector2(1, 7)
+
+[node name="laser" type="Area2D" unique_id=397501498]
+position = Vector2(1, 2)
+collision_mask = 6
+script = ExtResource("1_lb7oc")
+speed = 64
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1278222875]
+position = Vector2(-0.5, 1.5)
+texture = ExtResource("2_hr3al")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1053141720]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_bekt7")
+
+[node name="death_timer" type="Timer" parent="." unique_id=1905151205]
+wait_time = 0.009999999999999998
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Invader_Resource" format=3 uid="uid://hkyn1w3sf6x0"]
+
+[ext_resource type="Script" uid="uid://c68cuuefqvdkc" path="res://resources/invaders/invader_config.gd" id="1_g8pch"]
+[ext_resource type="Texture2D" uid="uid://dy2h5dklc8h7p" path="res://Assets/Invaders/Invader1-1.png" id="2_42ii2"]
+[ext_resource type="Texture2D" uid="uid://b06nkmo0fwryx" path="res://Assets/Invaders/Invader1-2.png" id="3_26hxg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_42ii2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_42ii2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_26hxg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[resource]
+script = ExtResource("1_g8pch")
+sprites = SubResource("SpriteFrames_42ii2")
+points = 40
+metadata/_custom_type_script = "uid://c68cuuefqvdkc"

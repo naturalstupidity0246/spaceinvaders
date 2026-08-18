@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bk5pxxfm1lfc2"]
+
+[ext_resource type="Script" uid="uid://dfh0jcta0ekad" path="res://scripts/invader.gd" id="1_a0282"]
+[ext_resource type="Texture2D" uid="uid://dy2h5dklc8h7p" path="res://Assets/Invaders/Invader1-1.png" id="1_oi5b7"]
+[ext_resource type="Texture2D" uid="uid://b06nkmo0fwryx" path="res://Assets/Invaders/Invader1-2.png" id="2_a3lch"]
+[ext_resource type="Script" uid="uid://xeaiegj8qru0" path="res://scripts/invader_shooting.gd" id="4_38d8k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oi5b7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_a3lch")
+}],
+"loop": 1,
+"name": &"invader1",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bekt7"]
+radius = 6.0
+
+[node name="invader" type="CharacterBody2D" unique_id=907672047]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_a0282")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2048783505]
+sprite_frames = SubResource("SpriteFrames_vlew8")
+animation = &"invader1"
+autoplay = "invader1"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1861536450]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1377133197]
+shape = SubResource("CircleShape2D_bekt7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=725958343]
+shape = SubResource("CircleShape2D_bekt7")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1912165690]
+position = Vector2(0, 4)
+script = ExtResource("4_38d8k")
+
+[node name="laser_cooldown" type="Timer" parent="Marker2D" unique_id=1194756001]
+wait_time = 0.25
+one_shot = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_when_shot"]

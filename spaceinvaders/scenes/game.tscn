@@ -1,36 +1,68 @@
 [gd_scene format=3 uid="uid://pmh0s28al0r8"]
 
+[ext_resource type="Script" uid="uid://cxm5tdag2je7f" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bp1skomlxchrh" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://dihqbpasyo5dp" path="res://scenes/invader_spawner.tscn" id="2_yqjtg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
-size = Vector2(20, 520)
+size = Vector2(20, 144.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uwrxv"]
-size = Vector2(20, 520)
+size = Vector2(20, 144.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yqjtg"]
-size = Vector2(664, 20)
+size = Vector2(166, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(590, 291.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(590, 291.25)
 
 [node name="Node" type="Node" unique_id=654299724]
+script = ExtResource("1_lnu2h")
 
 [node name="PLAYER" parent="." unique_id=435263551 instance=ExtResource("1_uwrxv")]
-position = Vector2(332, 420)
+position = Vector2(83, 120)
 
 [node name="bounds" type="StaticBody2D" parent="." unique_id=915515629]
-collision_layer = 2
+collision_layer = 4
+collision_mask = 3
 
 [node name="left" type="CollisionShape2D" parent="bounds" unique_id=1059570263]
-position = Vector2(-10, 247.5)
+position = Vector2(-10, 59.75)
 shape = SubResource("RectangleShape2D_vlew8")
 
 [node name="right" type="CollisionShape2D" parent="bounds" unique_id=790562156]
-position = Vector2(674, 247.5)
+position = Vector2(176, 62)
 shape = SubResource("RectangleShape2D_uwrxv")
 
 [node name="up" type="CollisionShape2D" parent="bounds" unique_id=1635763527]
-position = Vector2(332, -10)
+position = Vector2(83, -10)
 shape = SubResource("RectangleShape2D_yqjtg")
 
 [node name="down" type="CollisionShape2D" parent="bounds" unique_id=454638189]
-position = Vector2(332, 508)
+position = Vector2(83, 134)
 shape = SubResource("RectangleShape2D_yqjtg")
+
+[node name="left" type="Area2D" parent="." unique_id=1823518113]
+collision_layer = 4
+collision_mask = 2
+
+[node name="left" type="CollisionShape2D" parent="left" unique_id=788546915]
+position = Vector2(-295, 135.375)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="right" type="Area2D" parent="." unique_id=228544301]
+collision_layer = 4
+collision_mask = 2
+
+[node name="right" type="CollisionShape2D" parent="right" unique_id=948519818]
+position = Vector2(461, 135.375)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="invader_spawner" parent="." unique_id=279435115 instance=ExtResource("2_yqjtg")]
+position = Vector2(83, 0)
+
+[connection signal="area_entered" from="left" to="." method="_on_leftwall_hit"]
+[connection signal="area_entered" from="right" to="." method="_on_rightwall_hit"]
