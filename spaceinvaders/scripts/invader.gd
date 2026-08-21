@@ -10,4 +10,7 @@ func _ready() -> void:
 
 func _when_shot(body: Node2D) -> void:
 	SignalBus.invader_down.emit()
+	#print("egads! im dead")
+	if get_parent().living_invaders <= 0:
+		SignalBus.victory.emit()
 	queue_free()

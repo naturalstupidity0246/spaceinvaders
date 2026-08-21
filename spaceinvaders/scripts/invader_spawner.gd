@@ -1,8 +1,8 @@
 extends Node2D
 class_name InvaderSpawner
 
-const ROWS: int = 5;
-const COLUMNS: int = 8;
+const ROWS: int = 5; #5
+const COLUMNS: int = 8; #8
 const ROW_SPACING: int = 8;
 const COLUMN_SPACING: int = 8;
 const INVADER_HEIGHT: int = 6;
@@ -12,6 +12,7 @@ var direction: int = 1
 
 var invaders: Array[Invader_Resource] = [preload("res://resources/invaders/invader3.tres"), preload("res://resources/invaders/invader2.tres"), preload("res://resources/invaders/invader1.tres")]
 var invader_scene: PackedScene = preload("res://scenes/invader.tscn")
+var invader_laser_scene: PackedScene = preload("res://scenes/invaderlaser.tscn")
 
 var invaders_speed_x: float = 4.0
 var invaders_speed_y: float = 1
@@ -71,8 +72,18 @@ func _move_faster():
 	#movement_timer.wait_time -= 0.02
 	#invaders_speed_x += 0.05
 	#invaders_speed_y += 0.05
+	living_invaders -= 1;
 	var final_speed_x: float = invaders_speed_x * invader_speed_multiplier.sample_baked(living_invaders)
 	var final_speed_y: float = invaders_speed_y * invader_speed_multiplier.sample(living_invaders)
 	
 	invaders_speed_x = final_speed_x
 	invaders_speed_y = final_speed_y
+
+
+func _on_invader_shooting() -> void:
+	if (!living_invaders <= 0):
+		var random_child_pos = get_children().filter(func (child): return child is Invader).map(func (invader): return invader.global_position).pick_random() #selects and invader and gets the invader's location
+		var invader_laser_inst := invader_laser_scene.instantiate() as Invader_Laser
+		
+		invader_laser_inst.global_position = random_child_pos
+		get_tree().root.add_child(invader_laser_inst)

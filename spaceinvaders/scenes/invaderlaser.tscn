@@ -8,10 +8,9 @@ size = Vector2(1, 6)
 
 [node name="laser" type="Area2D" unique_id=397501498]
 position = Vector2(1, 2)
-collision_layer = 2
-collision_mask = 5
+collision_layer = 64
+collision_mask = 21
 script = ExtResource("1_lb7oc")
-speed = 34
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1278222875]
 position = Vector2(0, 1)

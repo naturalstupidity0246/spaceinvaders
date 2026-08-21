@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://p2oqxox2jcqf"]
+
+[ext_resource type="Script" uid="uid://nhha7b76e3l4" path="res://scripts/global_music_player.gd" id="1_s1g3d"]
+
+[node name="GlobalMusicPlayer" type="AudioStreamPlayer2D" unique_id=94284553]
+process_mode = 3
+script = ExtResource("1_s1g3d")

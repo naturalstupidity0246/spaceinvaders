@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://babrmt7vrllty"]
+
+[ext_resource type="Script" uid="uid://4k0ds7r701xe" path="res://scripts/ufo.gd" id="1_66071"]
+[ext_resource type="Texture2D" uid="uid://b2q0og40mind8" path="res://Assets/Ufo/Ufo-explosion.png" id="1_qhyuw"]
+[ext_resource type="Texture2D" uid="uid://5s1qaxknbe1f" path="res://Assets/Ufo/Ufo.png" id="2_66071"]
+[ext_resource type="Script" uid="uid://du4loy8pte01g" path="res://scripts/ufo_shooting.gd" id="4_dojme"]
+[ext_resource type="Script" uid="uid://x1o105dk8vno" path="res://scripts/spawn_timer.gd" id="5_5aro2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qhyuw")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_66071")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vlew8"]
+radius = 4.0
+height = 14.0
+
+[node name="UFO" type="Area2D" unique_id=204530613]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_66071")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=741395739]
+sprite_frames = SubResource("SpriteFrames_vlew8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=468232602]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vlew8")
+
+[node name="shootingPoint" type="Marker2D" parent="." unique_id=1458924481]
+script = ExtResource("4_dojme")
+
+[node name="Spawn_Timer" type="Timer" parent="shootingPoint" unique_id=333795796]
+autostart = true
+script = ExtResource("5_5aro2")
+min_time = 0.25
+max_time = 0.75
+metadata/_custom_type_script = "uid://x1o105dk8vno"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="shootingPoint/Spawn_Timer" to="shootingPoint" method="_on_spawn_timer_timeout"]

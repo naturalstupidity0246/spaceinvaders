@@ -2,13 +2,30 @@
 
 [ext_resource type="Texture2D" uid="uid://dt0af4o7yh41a" path="res://Assets/Player/Player.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b6bnbxe17ypa" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bi2vdab3slwgf" path="res://Assets/Player/Player-explosion1.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://b4mk25ro2nqtu" path="res://Assets/Player/Player-explosion2.png" id="3_fjrip"]
 [ext_resource type="Script" uid="uid://dl6ycf1kwt2nb" path="res://scripts/shooting.gd" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://dsg2krqtkgnca" path="res://Assets/Player/Player-explosion3.png" id="4_smehm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
 size = Vector2(12, 5)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fjrip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_smehm")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 4.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_3vyb7")
@@ -30,6 +47,7 @@ shape = SubResource("RectangleShape2D_vlew8")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=56640996]
 sprite_frames = SubResource("SpriteFrames_vlew8")
+autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1019465586]
 position = Vector2(0, 1.5)

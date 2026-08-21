@@ -2,7 +2,6 @@ extends Marker2D
 
 @export var laser: PackedScene = preload("res://scenes/invaderlaser.tscn")
 @onready var laser_cooldown: Timer = $laser_cooldown
-
 #func _input(event: InputEvent) -> void:
 	#if event.is_action_pressed('ui_accept') and (laser_cooldown.is_stopped()):
 		#var laser_inst := laser.instantiate();

@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://cxm5tdag2je7f" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://bp1skomlxchrh" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://dihqbpasyo5dp" path="res://scenes/invader_spawner.tscn" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://uyyj5i5j16w3" path="res://scenes/UFOspawner.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://c4n352l2cwegb" path="res://scenes/bunker.tscn" id="5_iywne"]
+[ext_resource type="Script" uid="uid://c5833gf0y0hhs" path="res://scripts/life_manager.gd" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://br6selo3qa4tf" path="res://scripts/gui.gd" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://g7slo4nc5cpm" path="res://scenes/howtoplay.tscn" id="8_gee14"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
 size = Vector2(20, 144.5)
@@ -19,11 +24,15 @@ size = Vector2(590, 291.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
 size = Vector2(590, 291.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
+size = Vector2(166, 20)
+
 [node name="Node" type="Node" unique_id=654299724]
 script = ExtResource("1_lnu2h")
 
 [node name="PLAYER" parent="." unique_id=435263551 instance=ExtResource("1_uwrxv")]
 position = Vector2(83, 120)
+collision_mask = 68
 
 [node name="bounds" type="StaticBody2D" parent="." unique_id=915515629]
 collision_layer = 4
@@ -64,5 +73,74 @@ shape = SubResource("RectangleShape2D_lbhrr")
 [node name="invader_spawner" parent="." unique_id=279435115 instance=ExtResource("2_yqjtg")]
 position = Vector2(83, 0)
 
+[node name="UFOspawner" parent="." unique_id=1284434520 instance=ExtResource("4_lbhrr")]
+position = Vector2(158, 16)
+
+[node name="bunkers" type="Node2D" parent="." unique_id=354218101]
+position = Vector2(83, 88)
+
+[node name="bunker" parent="bunkers" unique_id=468292802 instance=ExtResource("5_iywne")]
+position = Vector2(-62, 11)
+
+[node name="bunker2" parent="bunkers" unique_id=1413969052 instance=ExtResource("5_iywne")]
+position = Vector2(0.5, 11)
+
+[node name="bunker3" parent="bunkers" unique_id=767500341 instance=ExtResource("5_iywne")]
+position = Vector2(63, 11)
+
+[node name="bunker4" parent="bunkers" unique_id=1808520831 instance=ExtResource("5_iywne")]
+position = Vector2(-62, -12)
+
+[node name="bunker5" parent="bunkers" unique_id=1317193716 instance=ExtResource("5_iywne")]
+position = Vector2(0.5, -12)
+
+[node name="bunker6" parent="bunkers" unique_id=1558348415 instance=ExtResource("5_iywne")]
+position = Vector2(63, -12)
+
+[node name="LifeManager" type="Node2D" parent="." unique_id=1937264088]
+script = ExtResource("6_p57ef")
+
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1818186565]
+script = ExtResource("7_u5sy4")
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI" unique_id=1986734738]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/MarginContainer" unique_id=1714910845]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="LIVES" type="Label" parent="GUI/MarginContainer/VBoxContainer" unique_id=1180521637]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "LIVES: 1/3"
+
+[node name="POINTS" type="Label" parent="GUI/MarginContainer/VBoxContainer" unique_id=1891149715]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 8
+text = "POINTS:"
+
+[node name="BASE" type="Area2D" parent="." unique_id=461467461]
+collision_mask = 2
+
+[node name="down" type="CollisionShape2D" parent="BASE" unique_id=1998397132]
+position = Vector2(83, 134)
+shape = SubResource("RectangleShape2D_u5sy4")
+
+[node name="HOWTOPLAY" parent="." unique_id=2002245673 instance=ExtResource("8_gee14")]
+
 [connection signal="area_entered" from="left" to="." method="_on_leftwall_hit"]
 [connection signal="area_entered" from="right" to="." method="_on_rightwall_hit"]
+[connection signal="area_entered" from="BASE" to="." method="_on_base_breached"]

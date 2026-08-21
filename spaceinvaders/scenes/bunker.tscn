@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://c4n352l2cwegb"]
+
+[ext_resource type="Script" uid="uid://dpcvkqhntwc7v" path="res://scripts/bunker_part.gd" id="1_hk1w7"]
+[ext_resource type="Texture2D" uid="uid://3bevny4pavby" path="res://Assets/Bunker/BunkerTopLeft-1.png" id="2_tyiie"]
+[ext_resource type="Texture2D" uid="uid://cht8xskkgm5fq" path="res://Assets/Bunker/BunkerBottomLeft-1.png" id="3_6gqei"]
+[ext_resource type="Texture2D" uid="uid://ss5c0vnqe4ej" path="res://Assets/Bunker/BunkerTopLeft-2.png" id="3_sya3q"]
+[ext_resource type="Texture2D" uid="uid://cwq874drcul5i" path="res://Assets/Bunker/BunkerBottomRight-1.png" id="4_hqi4v"]
+[ext_resource type="Texture2D" uid="uid://cov1x8ksvwpia" path="res://Assets/Bunker/BunkerTopLeft-3.png" id="4_r3rbm"]
+[ext_resource type="Texture2D" uid="uid://d07veflsoey5q" path="res://Assets/Bunker/BunkerTopRight-1.png" id="5_q0tom"]
+[ext_resource type="Texture2D" uid="uid://ccurrcerj0xjf" path="res://Assets/Bunker/BunkerTopLeft-4.png" id="5_silo1"]
+[ext_resource type="Texture2D" uid="uid://c35b84tvemc6e" path="res://Assets/Bunker/BunkerBottomLeft-2.png" id="7_lqbe6"]
+[ext_resource type="Texture2D" uid="uid://b5iqf0x0gubf2" path="res://Assets/Bunker/BunkerBottomLeft-3.png" id="8_6lq53"]
+[ext_resource type="Texture2D" uid="uid://7huonn0qn4c1" path="res://Assets/Bunker/BunkerBottomLeft-4.png" id="9_0ynch"]
+[ext_resource type="Texture2D" uid="uid://dp1kv0pea7a3s" path="res://Assets/Bunker/BunkerBottomRight-2.png" id="11_pwxer"]
+[ext_resource type="Texture2D" uid="uid://dsq1883hm3b3l" path="res://Assets/Bunker/BunkerBottomRight-3.png" id="12_agrew"]
+[ext_resource type="Texture2D" uid="uid://dkmmxsnqmvt5t" path="res://Assets/Bunker/BunkerBottomRight-4.png" id="13_g4bqm"]
+[ext_resource type="Texture2D" uid="uid://x8lxpopv1tkr" path="res://Assets/Bunker/BunkerTopRight-2.png" id="15_f584q"]
+[ext_resource type="Texture2D" uid="uid://5yppp0dail6a" path="res://Assets/Bunker/BunkerTopRight-3.png" id="16_pvw5y"]
+[ext_resource type="Texture2D" uid="uid://ortn3gmla0a8" path="res://Assets/Bunker/BunkerTopRight-4.png" id="17_82rjl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vlew8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tyiie")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sya3q")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_r3rbm")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_silo1")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
+size = Vector2(7, 7)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bekt7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6gqei")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_lqbe6")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_6lq53")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_0ynch")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64vmv"]
+size = Vector2(3, 9.5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ncv88"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_hqi4v")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_pwxer")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_agrew")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_g4bqm")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fge2j"]
+size = Vector2(7.5, 6.75)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8jhjc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_q0tom")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_f584q")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_pvw5y")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_82rjl")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_bekt7"]
+points = PackedVector2Array(-4, -4.5, 4.55, 0.97, -4, 1.135)
+
+[node name="bunker" type="Node2D" unique_id=468292802]
+
+[node name="RIGHT" type="Node2D" parent="." unique_id=1061483997]
+position = Vector2(4, 0.25)
+
+[node name="TOPLEFT" type="Area2D" parent="RIGHT" unique_id=170935605]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="RIGHT/TOPLEFT" unique_id=322403244]
+sprite_frames = SubResource("SpriteFrames_vlew8")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RIGHT/TOPLEFT" unique_id=1674837192]
+position = Vector2(-0.5, 0.25)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="BOTTOMLEFT" type="Area2D" parent="RIGHT" unique_id=117044547]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="RIGHT/BOTTOMLEFT" unique_id=1664180764]
+position = Vector2(2.25, 7.5)
+sprite_frames = SubResource("SpriteFrames_bekt7")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RIGHT/BOTTOMLEFT" unique_id=677154]
+position = Vector2(2.5, 6)
+shape = SubResource("RectangleShape2D_64vmv")
+
+[node name="BOTTOMRIGHT" type="Area2D" parent="RIGHT" unique_id=208106917]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="RIGHT/BOTTOMRIGHT" unique_id=1323011867]
+position = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_ncv88")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RIGHT/BOTTOMRIGHT" unique_id=1666686911]
+position = Vector2(8.25, 8.125)
+shape = SubResource("RectangleShape2D_fge2j")
+
+[node name="TOPRIGHT" type="Area2D" parent="RIGHT" unique_id=1294112273]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="RIGHT/TOPRIGHT" unique_id=1383399768]
+position = Vector2(8, 1)
+sprite_frames = SubResource("SpriteFrames_8jhjc")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RIGHT/TOPRIGHT" unique_id=1347008971]
+position = Vector2(7.25, 2.625)
+shape = SubResource("ConvexPolygonShape2D_bekt7")
+
+[node name="LEFT" type="Node2D" parent="." unique_id=1870006840]
+position = Vector2(-4, 0.25)
+scale = Vector2(-1, 1)
+
+[node name="TOPLEFT" type="Area2D" parent="LEFT" unique_id=1425300536]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="LEFT/TOPLEFT" unique_id=259617178]
+sprite_frames = SubResource("SpriteFrames_vlew8")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LEFT/TOPLEFT" unique_id=247178095]
+position = Vector2(-0.5, 0.25)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="BOTTOMLEFT" type="Area2D" parent="LEFT" unique_id=694428624]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="LEFT/BOTTOMLEFT" unique_id=1013276224]
+position = Vector2(2.25, 7.5)
+sprite_frames = SubResource("SpriteFrames_bekt7")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LEFT/BOTTOMLEFT" unique_id=1099404867]
+position = Vector2(2.5, 6)
+shape = SubResource("RectangleShape2D_64vmv")
+
+[node name="BOTTOMRIGHT" type="Area2D" parent="LEFT" unique_id=216245697]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="LEFT/BOTTOMRIGHT" unique_id=15605787]
+position = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_ncv88")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LEFT/BOTTOMRIGHT" unique_id=1759166214]
+position = Vector2(8.25, 8.125)
+shape = SubResource("RectangleShape2D_fge2j")
+
+[node name="TOPRIGHT" type="Area2D" parent="LEFT" unique_id=1803964247]
+collision_layer = 16
+collision_mask = 42
+script = ExtResource("1_hk1w7")
+
+[node name="sprite" type="AnimatedSprite2D" parent="LEFT/TOPRIGHT" unique_id=1669888611]
+position = Vector2(8, 1)
+sprite_frames = SubResource("SpriteFrames_8jhjc")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LEFT/TOPRIGHT" unique_id=524666244]
+position = Vector2(7.25, 2.625)
+shape = SubResource("ConvexPolygonShape2D_bekt7")
